@@ -352,10 +352,11 @@ dash.draw('stats-joueur', (el) => {
     // au moins 5 face-à-face si possible ; taux de victoire, égalités départagées par le nombre de matchs
     const all = vs.data.filter((x) => x.joueur === r.joueur && (+x.V + +x.D) > 0)
       .map((x) => Object.assign({}, x, { n: +x.V + +x.D, p: +x.V / (+x.V + +x.D) }));
-    const five = all.filter((x) => x.n >= 5);
-    const mine = five.length ? five : all; // sans adversaire à 5 matchs : on prend tous ses adversaires
+    // seuil de 5 face-à-face, abaissé jusqu'à avoir au moins 2 adversaires distincts
+    let k = 5, mine = all.filter((x) => x.n >= k);
+    while (mine.length < 2 && k > 1) { k -= 1; mine = all.filter((x) => x.n >= k); }
     const fav = mine.slice().sort((x, y) => (y.p - x.p) || (y.n - x.n))[0];
-    const noire = mine.slice().sort((x, y) => (x.p - y.p) || (y.n - x.n))[0];
+    const noire = mine.filter((x) => x !== fav).sort((x, y) => (x.p - y.p) || (y.n - x.n))[0];
     [['Client favori', fav, 'fx-up'], ['Bête noire', noire, 'fx-down']].forEach(([l, o, cls]) => {
       if (!o) return;
       const box = document.createElement('div'); box.className = 'fx-h2h';
