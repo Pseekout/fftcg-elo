@@ -30,6 +30,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#24346e 0%,rgba(11,16,36,0) 
 .fx tbody tr.fx-click:hover{background:rgba(111,195,255,.08)!important}
 .fx tr.fx-sel td{color:#bfe4ff}
 .fx a{color:var(--accent)!important}
+.fx-h2h-score{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
 .fx-head{display:flex;align-items:center;gap:var(--cds-gap-lg)}
 .fx-head img{height:72px;width:auto;flex:none}
 .fx-head img[hidden]{display:none}
@@ -57,7 +58,7 @@ window.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById(
   function runAll(){ Object.keys(draws).forEach(run); }
   window.addEventListener('DOMContentLoaded',()=>{
     runAll();
-    const files={classement:'data/classement_elo.csv',evolution:'data/evolution.csv',tournois:'data/tournois.csv',annuel:'data/annuel.csv'};
+    const files={classement:'data/classement_elo.csv',evolution:'data/evolution.csv',tournois:'data/tournois.csv',annuel:'data/annuel.csv',confrontations:'data/confrontations.csv'};
     const ssv=d3.dsvFormat(';');
     Promise.all(Object.entries(files).map(([id,f])=>fetch(f,{cache:'no-cache'}).then((r)=>{ if(!r.ok) throw new Error(f); return r.text(); })
       .then((t)=>{store[id]={status:'ok',data:ssv.parse(t)};})
@@ -98,7 +99,7 @@ window.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById(
 .fx tr.fx-sel td{font-weight:var(--cds-font-weight-medium)}
 .fx-muted{color:var(--color-fg-muted)}
 .fx td.fx-legende{font-family:var(--font-anthropic-serif);font-style:italic;color:var(--color-warn)}
-.fx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+.fx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
 .fx-chart{position:relative;min-height:280px}
 .fx-chart svg{display:block}
 .fx-chart .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
@@ -345,6 +346,20 @@ dash.draw('stats-joueur', (el) => {
     if (f) { b.dataset.source = 'classement'; b.dataset.field = f; b.dataset.where = where; }
     box.append(a, b); el.append(box);
   });
+  const vs = dash.data('confrontations');
+  if (vs.status === 'ok') {
+    const mine = vs.data.filter((x) => x.joueur === r.joueur);
+    const fav = mine.slice().sort((x, y) => (+y.V - +x.V) || (+x.D - +y.D))[0];
+    const noire = mine.slice().sort((x, y) => (+y.D - +x.D) || (+x.V - +y.V))[0];
+    [['Client favori', fav, 'fx-up'], ['Bête noire', noire, 'fx-down']].forEach(([l, o, cls]) => {
+      if (!o || (cls === 'fx-up' ? +o.V : +o.D) === 0) return;
+      const box = document.createElement('div'); box.className = 'fx-h2h';
+      const a = document.createElement('div'); a.className = 'fx-kpi-l'; a.textContent = l;
+      const b = document.createElement('div'); b.className = 'fx-kpi-v'; b.textContent = o.adversaire;
+      const c = document.createElement('div'); c.className = 'fx-h2h-score ' + cls; c.textContent = o.V + ' V \u2013 ' + o.D + ' D';
+      box.append(a, b, c); el.append(box);
+    });
+  }
 });
 
 dash.draw('courbe', (el) => {

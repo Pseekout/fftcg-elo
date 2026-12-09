@@ -122,4 +122,13 @@ with open(OUT+'/annuel.csv','w',newline='',encoding='utf-8') as f:
   w=csv.writer(f,delimiter=';'); w.writerow(['annee','rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff'])
   for an in sorted({(t['started_at'] or t['created_at'])[:4] for t in T}):
     for row in saison([t for t in T if (t['started_at'] or t['created_at'])[:4]==an]): w.writerow([an]+row)
+# Confrontations directes (victoires/défaites par adversaire)
+VS=collections.defaultdict(lambda:[0,0])
+for h in hist:
+  a,b,w=h[3],h[4],h[6]
+  if w==a: VS[(a,b)][0]+=1; VS[(b,a)][1]+=1
+  elif w==b: VS[(b,a)][0]+=1; VS[(a,b)][1]+=1
+with open(OUT+'/confrontations.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['joueur','adversaire','V','D'])
+  for (a,b),(v,d) in sorted(VS.items()): w.writerow([a,b,v,d])
 print(len(T),'tournois,',len(hist),'matchs, référence',today)
