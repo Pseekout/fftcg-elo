@@ -354,7 +354,9 @@ dash.draw('stats-joueur', (el) => {
       .map((x) => Object.assign({}, x, { n: +x.V + +x.D, p: +x.V / (+x.V + +x.D) }));
     // seuil de 5 face-à-face, abaissé jusqu'à avoir au moins 2 adversaires distincts
     let k = 5, mine = all.filter((x) => x.n >= k);
-    while (mine.length < 2 && k > 1) { k -= 1; mine = all.filter((x) => x.n >= k); }
+    const won = all.some((x) => +x.V > 0);
+    const need = () => mine.length < 2 || (won && !mine.some((x) => +x.V > 0)); // descendre aussi jusqu'à trouver une victoire
+    while (need() && k > 1) { k -= 1; mine = all.filter((x) => x.n >= k); }
     const fav = mine.slice().sort((x, y) => (y.p - x.p) || (y.n - x.n))[0];
     const noire = mine.filter((x) => x !== fav).sort((x, y) => (x.p - y.p) || (y.n - x.n))[0];
     const zero = fav && noire && fav.p === 0 && noire.p === 0; // jamais gagné : rien à afficher
