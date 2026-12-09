@@ -1,0 +1,24 @@
+name: Mise à jour ELO
+on:
+  schedule:
+    - cron: "30 22 * * 4"   # jeudi 23h30 heure d'hiver (00h30 vendredi en été)
+  workflow_dispatch: {}      # bouton « Run workflow » pour lancer à la main
+  push:
+    paths: ["manuel/**", "scripts/elo.py"]   # recalcul après ajout d'un tournoi manuel ou d'une correction
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer Challonge et recalculer
+        env:
+          CHALLONGE_KEY: ${{ secrets.CHALLONGE_KEY }}
+        run: bash scripts/update.sh
+      - name: Publier si quelque chose a changé
+        run: |
+          git config user.name "maj-elo"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A cache data
+          git diff --cached --quiet && echo "Rien de nouveau" || (git commit -m "Mise à jour ELO $(date -u +%F)" && git push)

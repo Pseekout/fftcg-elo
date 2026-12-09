@@ -1,0 +1,125 @@
+# ELO FFTCG v1. Hypothèses marquées [H].
+import json,glob,csv,sys,collections,datetime as dt
+CACHE=sys.argv[1]; OUT=sys.argv[2]
+INIT=1500; K_NEW=40; K_STD=20; N_NEW=30      # [H1 validé] barème FIDE : K=40 sur 30 premiers matchs, puis 20
+MIN_MATCHS=5; INACTIF_JOURS=365
+TOUJOURS_AFFICHES=set(); MASQUES=set(); HORS_CLASSEMENT={'Flash'}  # décision Cédric 2026-12-09 : Flash visible dans « Tous », jamais classé             # [H6] affichage : >=10 matchs ; inactif si rien depuis 12 mois
+ALIAS={ # [H5] fusion des fautes de frappe évidentes, à valider
+ 'Ced':'Cedric','Cedri':'Cedric','Cedrix':'Cedric','Cefric':'Cedric','Czdric':'Cedric','Cédric':'Cedric',
+ 'Jérôme':'Jerome','José':'Jose','José 3-0':'Jose','Matteis':'Mattheis','Mattheid':'Mattheis','Mattheirs':'Mattheis',
+ 'Higues':'Hugues','Chris':'Criss','Thei':'Theo','Flashbulb':'Flash','Loic':'Flash','Kaishun':'Cedric','Ivan':'Yvann','Kim':'Kimberley','Luca':'Luka','Nico Beauvois':'Nico','Icham':'Hicham','Kevib':'Kevin','Cryss':'Criss','Pierre-Cle':'Pierre-Clement',
+}
+EXCLUS_NOMS={'A','H','V','Hk','Nouveau'}      # [H6] tournoi test 26/10/2023 (A,H,V,Hk) + 'Nouveau' anonyme
+T=[json.load(open(f))['tournament'] for f in glob.glob(CACHE+'/t/*.json')]
+# Tournois saisis à la main : manuel/AAAA-MM-JJ.csv, lignes « ronde;joueur1;joueur2;vainqueur »
+import os
+for f in sorted(glob.glob(os.path.join(os.path.dirname(CACHE.rstrip('/')),'manuel','*.csv'))):
+  date=os.path.basename(f)[:10]; ids={}; ms=[]
+  for line in open(f,encoding='utf-8'):
+    c=[x.strip() for x in line.split(';')]
+    if len(c)<4 or not c[0].isdigit(): continue
+    for n in c[1:3]: ids.setdefault(n,len(ids)+1)
+    ms.append({'match':{'round':int(c[0]),'player1_id':ids[c[1]],'player2_id':ids[c[2]],'winner_id':ids.get(c[3]),'scores_csv':'','state':'complete'}})
+  T.append({'id':'manuel-'+date,'url':'manuel-'+date,'started_at':date+'T20:00:00','created_at':date,'state':'complete',
+    'participants':[{'participant':{'id':i,'name':n,'final_rank':None}} for n,i in ids.items()],'matches':ms})
+T=[t for t in T if not any('&' in p['participant']['name'] for p in t['participants'])]  # [H8] 2v2 exclu
+T.sort(key=lambda t:t['started_at'] or t['created_at'])
+R=collections.defaultdict(lambda:INIT); N=collections.Counter(); W=collections.Counter(); L=collections.Counter(); D=collections.Counter()
+last={}; first={}; peak={}; hist=[]; ntourn=collections.defaultdict(set); evo=[]; tourn=[]
+def moy(p,c,n):
+  # moyenne par match, sur les seuls matchs dont le score a été saisi
+  return [round(p/n,1),round(c/n,1),round((p-c)/n,1)] if n else ['','','']
+def degats(sc):
+  # « 14-5 » : dégâts infligés par joueur1 - par joueur2 (informatif, hors ELO)
+  try:
+    a,b=sc.split(',')[0].split('-'); return int(a),int(b)
+  except Exception: return None
+GP=collections.Counter(); GC=collections.Counter(); GN=collections.Counter()
+def canon(n): n=n.strip(); return ALIAS.get(n,n)
+for t in T:
+  date=(t['started_at'] or t['created_at'])[:10]
+  pid={}
+  for p in t['participants']:
+    p=p['participant']; pid[p['id']]=canon(p['name'])
+    for g in p.get('group_player_ids') or []: pid[g]=canon(p['name'])
+  nh0=len(hist); start=dict(R)
+  ms=[m['match'] for m in t['matches'] if m['match']['state']=='complete']  # [H4] matchs ouverts/non joués ignorés
+  for rnd in sorted({m['round'] for m in ms}):           # [H2] ronde par ronde : ratings figés en début de ronde
+    delta=collections.Counter()
+    for m in [m for m in ms if m['round']==rnd]:
+      a,b=pid.get(m['player1_id']),pid.get(m['player2_id'])
+      if not a or not b or a in EXCLUS_NOMS or b in EXCLUS_NOMS or a==b: continue
+      sa=1.0 if m['winner_id']==m['player1_id'] else 0.0 if m['winner_id']==m['player2_id'] else 0.5  # [H3] résultat du match, pas des parties
+      ea=1/(1+10**((R[b]-R[a])/400))
+      ka=K_NEW if N[a]<N_NEW else K_STD; kb=K_NEW if N[b]<N_NEW else K_STD
+      delta[a]+=ka*(sa-ea); delta[b]+=kb*((1-sa)-(1-ea))
+      for x,s in((a,sa),(b,1-sa)):
+        N[x]+=1; (W if s==1 else L if s==0 else D)[x]+=1; last[x]=date; first.setdefault(x,date); ntourn[x].add(t['id'])
+      hist.append((date,t['url'],rnd,a,b,m['scores_csv'],{1:a,0:b}.get(sa,'nul')))
+      g=degats(m['scores_csv'] or '')
+      if g: GP[a]+=g[0]; GC[a]+=g[1]; GP[b]+=g[1]; GC[b]+=g[0]; GN[a]+=1; GN[b]+=1
+    for x,d in delta.items(): R[x]+=d; peak[x]=max(peak.get(x,0),R[x])
+  # bilan du tournoi
+  played=collections.Counter(); wins=collections.Counter(); before={}
+  for h in hist[nh0:]:
+    for x in h[3:5]: played[x]+=1
+    if h[6]!='nul': wins[h[6]]+=1
+  if played:
+    fr={canon(p['participant']['name']):p['participant'].get('final_rank') for p in t['participants']}
+    if t['state']=='complete' and any(fr.get(x)==1 for x in played): win=[x for x in played if fr.get(x)==1]
+    else: mw=max(wins.values() or [0]); win=sorted(x for x in played if wins[x]==mw)
+    tourn.append((date,t['url'],len(played),len(hist)-nh0,' / '.join(win),'clôturé' if t['state']=='complete' else 'non clôturé'))
+    for x in played: evo.append((date,t['url'],x,round(R[x]),round(R[x]-start.get(x,INIT)),wins[x],played[x]-wins[x]))
+today=max(last.values())
+rows=sorted(R,key=lambda x:-R[x])
+with open(OUT+'/classement_elo.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff'])
+  r=0
+  for x in rows:
+    inactif=(dt.date.fromisoformat(today)-dt.date.fromisoformat(last[x])).days>INACTIF_JOURS
+    st='masqué' if x in MASQUES else 'Légende éternelle' if x in HORS_CLASSEMENT else 'actif' if x in TOUJOURS_AFFICHES else 'provisoire' if N[x]<MIN_MATCHS else 'inactif' if inactif else 'actif'
+    if st=='actif': r+=1
+    w.writerow([r if st=='actif' else '',x,round(R[x]),round(peak[x]),N[x],W[x],L[x],D[x],len(ntourn[x]),first[x],last[x],st,GP[x],GC[x],GP[x]-GC[x]]+moy(GP[x],GC[x],GN[x]))
+with open(OUT+'/historique_matchs.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','ronde','joueur1','joueur2','score','vainqueur']); w.writerows(hist)
+with open(OUT+'/evolution.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','joueur','elo','variation','victoires','defaites']); w.writerows(evo)
+with open(OUT+'/tournois.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','joueurs','matchs','vainqueur','etat']); w.writerows(tourn)
+
+# Classements annuels : chaque saison repart de 1500, mêmes règles ; classé = >=5 matchs dans l'année
+def saison(Ts):
+  R2=collections.defaultdict(lambda:INIT); N2=collections.Counter(); W2=collections.Counter(); L2=collections.Counter(); D2=collections.Counter()
+  pk={}; fi={}; la={}; nt=collections.defaultdict(set); gp=collections.Counter(); gc=collections.Counter(); gn=collections.Counter()
+  for t in Ts:
+    date=(t['started_at'] or t['created_at'])[:10]
+    pid={}
+    for p in t['participants']:
+      p=p['participant']; pid[p['id']]=canon(p['name'])
+      for g in p.get('group_player_ids') or []: pid[g]=canon(p['name'])
+    ms=[m['match'] for m in t['matches'] if m['match']['state']=='complete']
+    for rnd in sorted({m['round'] for m in ms}):
+      delta=collections.Counter()
+      for m in [m for m in ms if m['round']==rnd]:
+        a,b=pid.get(m['player1_id']),pid.get(m['player2_id'])
+        if not a or not b or a in EXCLUS_NOMS or b in EXCLUS_NOMS or a==b: continue
+        sa=1.0 if m['winner_id']==m['player1_id'] else 0.0 if m['winner_id']==m['player2_id'] else 0.5
+        ea=1/(1+10**((R2[b]-R2[a])/400))
+        ka=K_NEW if N2[a]<N_NEW else K_STD; kb=K_NEW if N2[b]<N_NEW else K_STD
+        delta[a]+=ka*(sa-ea); delta[b]+=kb*((1-sa)-(1-ea))
+        for x,sc in((a,sa),(b,1-sa)):
+          N2[x]+=1; (W2 if sc==1 else L2 if sc==0 else D2)[x]+=1; la[x]=date; fi.setdefault(x,date); nt[x].add(t['id'])
+        g=degats(m['scores_csv'] or '')
+        if g: gp[a]+=g[0]; gc[a]+=g[1]; gp[b]+=g[1]; gc[b]+=g[0]; gn[a]+=1; gn[b]+=1
+      for x,d in delta.items(): R2[x]+=d; pk[x]=max(pk.get(x,0),R2[x])
+  out=[]; r=0
+  for x in sorted(R2,key=lambda x:-R2[x]):
+    st='Légende éternelle' if x in HORS_CLASSEMENT else 'actif' if N2[x]>=MIN_MATCHS else 'provisoire'
+    if st=='actif': r+=1
+    out.append([r if st=='actif' else '',x,round(R2[x]),round(pk[x]),N2[x],W2[x],L2[x],D2[x],len(nt[x]),fi[x],la[x],st,gp[x],gc[x],gp[x]-gc[x]]+moy(gp[x],gc[x],gn[x]))
+  return out
+with open(OUT+'/annuel.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['annee','rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff'])
+  for an in sorted({(t['started_at'] or t['created_at'])[:4] for t in T}):
+    for row in saison([t for t in T if (t['started_at'] or t['created_at'])[:4]==an]): w.writerow([an]+row)
+print(len(T),'tournois,',len(hist),'matchs, référence',today)
