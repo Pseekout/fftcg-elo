@@ -6,7 +6,7 @@ MIN_MATCHS=5; INACTIF_JOURS=365
 TOUJOURS_AFFICHES=set(); MASQUES=set(); HORS_CLASSEMENT={'Flash'}  # décision Cédric 2026-12-09 : Flash visible dans « Tous », jamais classé             # [H6] affichage : >=10 matchs ; inactif si rien depuis 12 mois
 ALIAS={ # [H5] fusion des fautes de frappe évidentes, à valider
  'Ced':'Cedric','Cedri':'Cedric','Cedrix':'Cedric','Cefric':'Cedric','Czdric':'Cedric','Cédric':'Cedric',
- 'Jérôme':'Jerome','José':'Jose','José 3-0':'Jose','Matteis':'Mattheis','Mattheid':'Mattheis','Mattheirs':'Mattheis',
+ 'Jérôme':'Jerome','José':'Jose','José 3-0':'Jose','Matteis':'Matheis','Mattheid':'Matheis','Mattheirs':'Matheis','Mattheis':'Matheis',
  'Higues':'Hugues','Chris':'Criss','Thei':'Theo','Flashbulb':'Flash','Loic':'Flash','Kaishun':'Cedric','Ivan':'Yvann','Kim':'Kimberley','Luca':'Luka','Nico Beauvois':'Nico','Icham':'Hicham','Kevib':'Kevin','Cryss':'Criss','Pierre-Cle':'Pierre-Clement',
 }
 EXCLUS_NOMS={'A','H','V','Hk','Nouveau'}      # [H6] tournoi test 26/10/2023 (A,H,V,Hk) + 'Nouveau' anonyme
