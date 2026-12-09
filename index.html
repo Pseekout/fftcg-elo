@@ -357,7 +357,8 @@ dash.draw('stats-joueur', (el) => {
     while (mine.length < 2 && k > 1) { k -= 1; mine = all.filter((x) => x.n >= k); }
     const fav = mine.slice().sort((x, y) => (y.p - x.p) || (y.n - x.n))[0];
     const noire = mine.filter((x) => x !== fav).sort((x, y) => (x.p - y.p) || (y.n - x.n))[0];
-    [['Client favori', fav, 'fx-up'], ['Bête noire', noire, 'fx-down']].forEach(([l, o, cls]) => {
+    const zero = fav && noire && fav.p === 0 && noire.p === 0; // jamais gagné : rien à afficher
+    (zero ? [] : [['Client favori', fav, 'fx-up'], ['Bête noire', noire, 'fx-down']]).forEach(([l, o, cls]) => {
       if (!o) return;
       const box = document.createElement('div'); box.className = 'fx-h2h';
       const a = document.createElement('div'); a.className = 'fx-kpi-l'; a.textContent = l;
