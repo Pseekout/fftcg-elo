@@ -338,7 +338,7 @@ dash.draw('stats-joueur', (el) => {
   const pct = +r.matchs ? Math.round(100 * +r.V / +r.matchs) + ' %' : '—';
   const items = [
     ['ELO actuel', fxInt(r.elo), 'elo'], ['Pic', fxInt(r.pic), 'pic'], ['Matchs', r.matchs, 'matchs'],
-    ['Victoires', r.V, 'V'], ['Dégâts infligés', fxInt(r.degats_pour), 'degats_pour'], ['Dégâts reçus', fxInt(r.degats_contre), 'degats_contre'], ['Diff. dégâts', window.fxSigned(r.diff_degats), 'diff_degats'], ['Infligés par match', window.fxDec(r.moy_pour), 'moy_pour'], ['Reçus par match', window.fxDec(r.moy_contre), 'moy_contre'], ['Taux de victoire', pct, null], ['Tournois', r.tournois, 'tournois'], ['Depuis', d3.utcFormat('%d/%m/%y')(d3.utcParse('%Y-%m-%d')(r.premier)), 'premier']
+    ['Victoires', r.V, 'V'], ['Dégâts infligés', fxInt(r.degats_pour), 'degats_pour'], ['Dégâts reçus', fxInt(r.degats_contre), 'degats_contre'], ['Diff. dégâts', window.fxSigned(r.diff_degats), 'diff_degats'], ['Infligés par match', window.fxDec(r.moy_pour), 'moy_pour'], ['Reçus par match', window.fxDec(r.moy_contre), 'moy_contre'], ['Taux de victoire', pct, null], ['Tournois', r.tournois, 'tournois'], ['Byes', r.byes || '0', 'byes'], ['Depuis', d3.utcFormat('%d/%m/%y')(d3.utcParse('%Y-%m-%d')(r.premier)), 'premier']
   ];
   items.forEach(([l, v, f]) => {
     const box = document.createElement('div');

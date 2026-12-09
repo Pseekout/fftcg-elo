@@ -34,7 +34,7 @@ def degats(sc):
   try:
     a,b=sc.split(',')[0].split('-'); return int(a),int(b)
   except Exception: return None
-GP=collections.Counter(); GC=collections.Counter(); GN=collections.Counter()
+GP=collections.Counter(); GC=collections.Counter(); GN=collections.Counter(); BYE=collections.Counter()
 def canon(n): n=n.strip(); return ALIAS.get(n,n)
 for t in T:
   date=(t['started_at'] or t['created_at'])[:10]
@@ -43,6 +43,20 @@ for t in T:
     p=p['participant']; pid[p['id']]=canon(p['name'])
     for g in p.get('group_player_ids') or []: pid[g]=canon(p['name'])
   nh0=len(hist); start=dict(R)
+  # Byes (informatif, hors ELO) : joueur absent d'une ronde suisse alors qu'il joue plus tard, ou seul absent de la ronde
+  if t.get('tournament_type')=='swiss':
+    rounds=collections.defaultdict(set)
+    for m in t['matches']:
+      m=m['match']
+      if m['player1_id'] and m['player2_id']: rounds[m['round']]|={m['player1_id'],m['player2_id']}
+    act=[p['participant']['id'] for p in t['participants'] if p['participant'].get('active',True)]
+    for rn,s_ in rounds.items():
+      miss=[i for i in act if i not in s_]
+      for i in miss:
+        later=any(i in s2 for r2,s2 in rounds.items() if r2>rn)
+        if later or len(miss)==1:
+          nm=canon(next(p['participant']['name'] for p in t['participants'] if p['participant']['id']==i))
+          if nm not in EXCLUS_NOMS: BYE[nm]+=1
   ms=[m['match'] for m in t['matches'] if m['match']['state']=='complete']  # [H4] matchs ouverts/non joués ignorés
   for rnd in sorted({m['round'] for m in ms}):           # [H2] ronde par ronde : ratings figés en début de ronde
     delta=collections.Counter()
@@ -73,13 +87,13 @@ for t in T:
 today=max(last.values())
 rows=sorted(R,key=lambda x:-R[x])
 with open(OUT+'/classement_elo.csv','w',newline='',encoding='utf-8') as f:
-  w=csv.writer(f,delimiter=';'); w.writerow(['rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff'])
+  w=csv.writer(f,delimiter=';'); w.writerow(['rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff','byes'])
   r=0
   for x in rows:
     inactif=(dt.date.fromisoformat(today)-dt.date.fromisoformat(last[x])).days>INACTIF_JOURS
     st='masqué' if x in MASQUES else 'Légende éternelle' if x in HORS_CLASSEMENT else 'actif' if x in TOUJOURS_AFFICHES else 'provisoire' if N[x]<MIN_MATCHS else 'inactif' if inactif else 'actif'
     if st=='actif': r+=1
-    w.writerow([r if st=='actif' else '',x,round(R[x]),round(peak[x]),N[x],W[x],L[x],D[x],len(ntourn[x]),first[x],last[x],st,GP[x],GC[x],GP[x]-GC[x]]+moy(GP[x],GC[x],GN[x]))
+    w.writerow([r if st=='actif' else '',x,round(R[x]),round(peak[x]),N[x],W[x],L[x],D[x],len(ntourn[x]),first[x],last[x],st,GP[x],GC[x],GP[x]-GC[x]]+moy(GP[x],GC[x],GN[x])+[BYE[x]])
 with open(OUT+'/historique_matchs.csv','w',newline='',encoding='utf-8') as f:
   w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','ronde','joueur1','joueur2','score','vainqueur']); w.writerows(hist)
 with open(OUT+'/evolution.csv','w',newline='',encoding='utf-8') as f:
