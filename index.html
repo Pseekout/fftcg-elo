@@ -349,15 +349,17 @@ dash.draw('stats-joueur', (el) => {
   });
   const vs = dash.data('confrontations');
   if (vs.status === 'ok') {
-    const mine = vs.data.filter((x) => x.joueur === r.joueur);
-    const fav = mine.slice().sort((x, y) => (+y.V - +x.V) || (+x.D - +y.D))[0];
-    const noire = mine.slice().sort((x, y) => (+y.D - +x.D) || (+x.V - +y.V))[0];
+    // au moins 5 face-à-face ; taux de victoire, égalités départagées par le nombre de matchs
+    const mine = vs.data.filter((x) => x.joueur === r.joueur && (+x.V + +x.D) >= 5)
+      .map((x) => Object.assign({}, x, { n: +x.V + +x.D, p: +x.V / (+x.V + +x.D) }));
+    const fav = mine.slice().sort((x, y) => (y.p - x.p) || (y.n - x.n))[0];
+    const noire = mine.slice().sort((x, y) => (x.p - y.p) || (y.n - x.n))[0];
     [['Client favori', fav, 'fx-up'], ['Bête noire', noire, 'fx-down']].forEach(([l, o, cls]) => {
-      if (!o || (cls === 'fx-up' ? +o.V : +o.D) === 0) return;
+      if (!o || (cls === 'fx-up' ? o.p <= 0.5 : o.p >= 0.5)) return;
       const box = document.createElement('div'); box.className = 'fx-h2h';
       const a = document.createElement('div'); a.className = 'fx-kpi-l'; a.textContent = l;
       const b = document.createElement('div'); b.className = 'fx-kpi-v'; b.textContent = o.adversaire;
-      const c = document.createElement('div'); c.className = 'fx-h2h-score ' + cls; c.textContent = o.V + ' V \u2013 ' + o.D + ' D';
+      const c = document.createElement('div'); c.className = 'fx-h2h-score ' + cls; c.textContent = Math.round(100 * o.p) + '\u202f% (' + o.V + ' V \u2013 ' + o.D + ' D)';
       box.append(a, b, c); el.append(box);
     });
   }
