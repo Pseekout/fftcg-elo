@@ -34,7 +34,7 @@ def degats(sc):
   try:
     a,b=sc.split(',')[0].split('-'); return int(a),int(b)
   except Exception: return None
-GP=collections.Counter(); GC=collections.Counter(); GN=collections.Counter(); BYE=collections.Counter()
+GP=collections.Counter(); GC=collections.Counter(); GN=collections.Counter(); BYE=collections.Counter(); GIANT=collections.Counter(); SEQ=collections.defaultdict(list)
 def canon(n): n=n.strip(); return ALIAS.get(n,n)
 for t in T:
   date=(t['started_at'] or t['created_at'])[:10]
@@ -70,6 +70,11 @@ for t in T:
       for x,s in((a,sa),(b,1-sa)):
         N[x]+=1; (W if s==1 else L if s==0 else D)[x]+=1; last[x]=date; first.setdefault(x,date); ntourn[x].add(t['id'])
       hist.append((date,t['url'],rnd,a,b,m['scores_csv'],{1:a,0:b}.get(sa,'nul')))
+      # séries et « tueur de géants » (écart d'ELO avant le match, en faveur du perdant, >= 200)
+      if sa!=0.5:
+        wn,ln=(a,b) if sa==1 else (b,a)
+        if R[ln]-R[wn]>=200: GIANT[wn]+=1
+        SEQ[wn].append((1,date)); SEQ[ln].append((0,date))
       g=degats(m['scores_csv'] or '')
       if g: GP[a]+=g[0]; GC[a]+=g[1]; GP[b]+=g[1]; GC[b]+=g[0]; GN[a]+=1; GN[b]+=1
     for x,d in delta.items(): R[x]+=d; peak[x]=max(peak.get(x,0),R[x])
@@ -86,21 +91,7 @@ for t in T:
     for x in played: evo.append((date,t['url'],x,round(R[x]),round(R[x]-start.get(x,INIT)),wins[x],played[x]-wins[x]))
 today=max(last.values())
 rows=sorted(R,key=lambda x:-R[x])
-with open(OUT+'/classement_elo.csv','w',newline='',encoding='utf-8') as f:
-  w=csv.writer(f,delimiter=';'); w.writerow(['rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff','byes'])
-  r=0
-  for x in rows:
-    inactif=(dt.date.fromisoformat(today)-dt.date.fromisoformat(last[x])).days>INACTIF_JOURS
-    st='masqué' if x in MASQUES else 'Légende éternelle' if x in HORS_CLASSEMENT else 'actif' if x in TOUJOURS_AFFICHES else 'provisoire' if N[x]<MIN_MATCHS else 'inactif' if inactif else 'actif'
-    if st=='actif': r+=1
-    w.writerow([r if st=='actif' else '',x,round(R[x]),round(peak[x]),N[x],W[x],L[x],D[x],len(ntourn[x]),first[x],last[x],st,GP[x],GC[x],GP[x]-GC[x]]+moy(GP[x],GC[x],GN[x])+[BYE[x]])
-with open(OUT+'/historique_matchs.csv','w',newline='',encoding='utf-8') as f:
-  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','ronde','joueur1','joueur2','score','vainqueur']); w.writerows(hist)
-with open(OUT+'/evolution.csv','w',newline='',encoding='utf-8') as f:
-  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','joueur','elo','variation','victoires','defaites']); w.writerows(evo)
-with open(OUT+'/tournois.csv','w',newline='',encoding='utf-8') as f:
-  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','joueurs','matchs','vainqueur','etat']); w.writerows(tourn)
-
+SAISON1=collections.Counter()
 # Classements annuels : chaque saison repart de 1500, mêmes règles ; classé = >=5 matchs dans l'année
 def saison(Ts):
   R2=collections.defaultdict(lambda:INIT); N2=collections.Counter(); W2=collections.Counter(); L2=collections.Counter(); D2=collections.Counter()
@@ -135,7 +126,59 @@ def saison(Ts):
 with open(OUT+'/annuel.csv','w',newline='',encoding='utf-8') as f:
   w=csv.writer(f,delimiter=';'); w.writerow(['annee','rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff'])
   for an in sorted({(t['started_at'] or t['created_at'])[:4] for t in T}):
-    for row in saison([t for t in T if (t['started_at'] or t['created_at'])[:4]==an]): w.writerow([an]+row)
+    for row in saison([t for t in T if (t['started_at'] or t['created_at'])[:4]==an]):
+      w.writerow([an]+row)
+      if row[0]==1 and int(an)<dt.date.today().year: SAISON1[row[1]]+=1  # saison terminée uniquement
+
+def series(seq):
+  best=cur=0; bestd=''
+  for v,d in seq:
+    cur=cur+1 if v else 0
+    if cur>best: best,bestd=cur,d
+  run=0
+  if seq:
+    last=seq[-1][0]
+    for v,_ in reversed(seq):
+      if v!=last: break
+      run+=1
+    run=run if last else -run
+  return best,bestd,run
+WINS=collections.Counter()
+for tr in tourn:
+  if ' / ' not in tr[4] and tr[4]: WINS[tr[4]]+=1
+def badges(x):
+  b=[]
+  if N[x]>=400: b.append('Légende du club')
+  elif N[x]>=250: b.append('Vétéran')
+  elif N[x]>=100: b.append('Centurion')
+  nt=len(ntourn[x])
+  if nt>=100: b.append('Pilier')
+  elif nt>=50: b.append('Assidu')
+  if WINS[x]>=25: b.append('Collectionneur')
+  elif WINS[x]>=10: b.append('Multi-champion')
+  elif WINS[x]>=1: b.append('Champion')
+  if SAISON1[x]: b.append('Roi de la saison' + (' ×%d'%SAISON1[x] if SAISON1[x]>1 else ''))
+  if GIANT[x]: b.append('Tueur de géants' + (' ×%d'%GIANT[x] if GIANT[x]>1 else ''))
+  if series(SEQ[x])[0]>=10: b.append('Inarrêtable')
+  if peak.get(x,0)>=1800: b.append('Sommet 1800')
+  if GN[x]>=30 and GP[x]/GN[x]>=12: b.append('Agro')
+  if GN[x]>=30 and GC[x]/GN[x]<=9: b.append('Mur')
+  return b
+with open(OUT+'/classement_elo.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['rang','joueur','elo','pic','matchs','V','D','N','tournois','premier','dernier','statut','degats_pour','degats_contre','diff_degats','moy_pour','moy_contre','moy_diff','byes','serie_max','serie_max_date','serie_en_cours','tournois_gagnes','badges'])
+  r=0
+  for x in rows:
+    inactif=(dt.date.fromisoformat(today)-dt.date.fromisoformat(last[x])).days>INACTIF_JOURS
+    st='masqué' if x in MASQUES else 'Légende éternelle' if x in HORS_CLASSEMENT else 'actif' if x in TOUJOURS_AFFICHES else 'provisoire' if N[x]<MIN_MATCHS else 'inactif' if inactif else 'actif'
+    if st=='actif': r+=1
+    w.writerow([r if st=='actif' else '',x,round(R[x]),round(peak[x]),N[x],W[x],L[x],D[x],len(ntourn[x]),first[x],last[x],st,GP[x],GC[x],GP[x]-GC[x]]+moy(GP[x],GC[x],GN[x])+[BYE[x]]+list(series(SEQ[x]))+[WINS[x],'|'.join(badges(x))])
+with open(OUT+'/historique_matchs.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','ronde','joueur1','joueur2','score','vainqueur']); w.writerows(hist)
+with open(OUT+'/evolution.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','joueur','elo','variation','victoires','defaites']); w.writerows(evo)
+with open(OUT+'/tournois.csv','w',newline='',encoding='utf-8') as f:
+  w=csv.writer(f,delimiter=';'); w.writerow(['date','tournoi','joueurs','matchs','vainqueur','etat']); w.writerows(tourn)
+
 # Confrontations directes (victoires/défaites par adversaire)
 VS=collections.defaultdict(lambda:[0,0])
 for h in hist:

@@ -32,6 +32,15 @@ body{background:radial-gradient(ellipse at 50% -10%,#24346e 0%,rgba(11,16,36,0) 
 .fx tr.fx-sel td{color:#bfe4ff}
 .fx a{color:var(--accent)!important}
 .fx-h2h-score{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.fx-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--cds-gap-md)}
+.fx-badge{font-size:var(--cds-font-size-caption);padding:3px 10px;border-radius:999px;border:1px solid rgba(230,195,106,.55);color:var(--gold);background:rgba(230,195,106,.08);white-space:nowrap}
+.fx-rec-n{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);color:#bfe4ff}
+.fx-vs-pick{display:flex;gap:var(--cds-gap-sm);align-items:center;flex-wrap:wrap}
+.fx-vs-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--cds-gap-md);margin:var(--cds-gap-md) 0;text-align:center}
+.fx-vs-score .big{font-family:var(--font-anthropic-serif);font-size:42px;color:#bfe4ff;line-height:1}
+.fx-vs-score .who{color:var(--gold);font-weight:600}
+.fx-more{margin-top:var(--cds-gap-md);cursor:pointer}
+@media (max-width:520px){.fx-col-ronde{display:none}.fx-vs-score .big{font-size:32px}}
 .fx-head{display:flex;align-items:center;gap:var(--cds-gap-lg)}
 .fx-head img{height:72px;width:auto;flex:none}
 .fx-head img[hidden]{display:none}
@@ -59,7 +68,7 @@ window.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById(
   function runAll(){ Object.keys(draws).forEach(run); }
   window.addEventListener('DOMContentLoaded',()=>{
     runAll();
-    const files={classement:'data/classement_elo.csv',evolution:'data/evolution.csv',tournois:'data/tournois.csv',annuel:'data/annuel.csv',confrontations:'data/confrontations.csv'};
+    const files={classement:'data/classement_elo.csv',evolution:'data/evolution.csv',tournois:'data/tournois.csv',annuel:'data/annuel.csv',confrontations:'data/confrontations.csv',historique:'data/historique_matchs.csv'};
     const ssv=d3.dsvFormat(';');
     Promise.all(Object.entries(files).map(([id,f])=>fetch(f,{cache:'no-cache'}).then((r)=>{ if(!r.ok) throw new Error(f); return r.text(); })
       .then((t)=>{store[id]={status:'ok',data:ssv.parse(t)};})
@@ -129,6 +138,12 @@ window.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById(
     <div class="fx-card"><div class="fx-kpi-l">Joueurs depuis 2021</div><div class="fx-kpi-v dash-skeleton" data-draw="k-j" data-source="totaux" data-field="joueurs" data-row="0">—</div></div>
   </section>
 
+  <section class="fx-kpis" id="records">
+    <div class="fx-card"><div class="fx-kpi-l">Plus longue série de victoires</div><div class="fx-rec" data-draw="rec-serie" data-source="classement">—</div></div>
+    <div class="fx-card"><div class="fx-kpi-l">Meilleure série en cours</div><div class="fx-rec" data-draw="rec-encours" data-source="classement">—</div></div>
+    <div class="fx-card"><div class="fx-kpi-l">Plus de tournois gagnés</div><div class="fx-rec" data-draw="rec-titres" data-source="classement">—</div></div>
+  </section>
+
   <section id="classement">
     <div class="fx-row">
       <h2>Classement</h2>
@@ -164,8 +179,21 @@ window.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById(
       <h2>Fiche joueur</h2>
       <select class="dash-select" data-draw="choix-joueur" aria-label="Joueur" data-source="classement"></select>
     </div>
+    <div class="fx-badges" data-draw="badges-joueur" data-source="classement"></div>
     <div class="fx-stats" data-draw="stats-joueur">—</div>
     <div class="fx-chart" data-draw="courbe" data-source="evolution">—</div>
+  </section>
+
+  <section id="face-a-face" class="fx-card">
+    <div class="fx-row">
+      <h2>Face-à-face</h2>
+      <div class="fx-vs-pick">
+        <select class="dash-select" data-draw="vs-a" aria-label="Joueur 1" data-source="classement"></select>
+        <span class="fx-muted">contre</span>
+        <select class="dash-select" data-draw="vs-b" aria-label="Joueur 2" data-source="classement"></select>
+      </div>
+    </div>
+    <div data-draw="vs-res" data-source="historique">—</div>
   </section>
 
   <section id="tournois">
@@ -279,7 +307,7 @@ dash.draw('k-j', fxText('totaux', 'joueurs', 0, window.fxInt));
       });
       tr.addEventListener('click', () => {
         window.fxState.joueur = r.joueur;
-        dash.draw('choix-joueur'); dash.draw('stats-joueur'); dash.draw('courbe'); dash.draw('table-annuel');
+        dash.draw('choix-joueur'); dash.draw('stats-joueur'); dash.draw('badges-joueur'); dash.draw('courbe'); dash.draw('table-annuel');
         const f = document.querySelector('#fiche'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
@@ -305,7 +333,7 @@ dash.draw('k-j', fxText('totaux', 'joueurs', 0, window.fxInt));
       cells.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i >= 2 && i <= 9) td.className = 'num'; if (i === 11 && r.statut === 'Légende éternelle') td.className = 'fx-legende'; else if (i === 11 && r.statut !== 'actif') td.className = 'fx-muted'; });
       tr.addEventListener('click', () => {
         window.fxState.joueur = r.joueur;
-        dash.draw('choix-joueur'); dash.draw('stats-joueur'); dash.draw('courbe'); dash.draw('table-classement');
+        dash.draw('choix-joueur'); dash.draw('stats-joueur'); dash.draw('badges-joueur'); dash.draw('courbe'); dash.draw('table-classement');
         const f = document.querySelector('#fiche'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
@@ -324,7 +352,7 @@ dash.draw('choix-joueur', (sel) => {
   }
   sel.replaceChildren(...players.map((p) => new Option(p.joueur + ' (' + p.elo + ')', p.joueur)));
   sel.value = window.fxState.joueur || '';
-  sel.onchange = () => { window.fxState.joueur = sel.value; dash.draw('stats-joueur'); dash.draw('courbe'); dash.draw('table-classement'); };
+  sel.onchange = () => { window.fxState.joueur = sel.value; dash.draw('stats-joueur'); dash.draw('badges-joueur'); dash.draw('courbe'); dash.draw('table-classement'); };
 });
 
 dash.draw('stats-joueur', (el) => {
@@ -338,7 +366,7 @@ dash.draw('stats-joueur', (el) => {
   const pct = +r.matchs ? Math.round(100 * +r.V / +r.matchs) + ' %' : '—';
   const items = [
     ['ELO actuel', fxInt(r.elo), 'elo'], ['Pic', fxInt(r.pic), 'pic'], ['Matchs', r.matchs, 'matchs'],
-    ['Victoires', r.V, 'V'], ['Dégâts infligés', fxInt(r.degats_pour), 'degats_pour'], ['Dégâts reçus', fxInt(r.degats_contre), 'degats_contre'], ['Diff. dégâts', window.fxSigned(r.diff_degats), 'diff_degats'], ['Infligés par match', window.fxDec(r.moy_pour), 'moy_pour'], ['Reçus par match', window.fxDec(r.moy_contre), 'moy_contre'], ['Taux de victoire', pct, null], ['Tournois', r.tournois, 'tournois'], ['Byes', r.byes || '0', 'byes']
+    ['Victoires', r.V, 'V'], ['Dégâts infligés', fxInt(r.degats_pour), 'degats_pour'], ['Dégâts reçus', fxInt(r.degats_contre), 'degats_contre'], ['Diff. dégâts', window.fxSigned(r.diff_degats), 'diff_degats'], ['Infligés par match', window.fxDec(r.moy_pour), 'moy_pour'], ['Reçus par match', window.fxDec(r.moy_contre), 'moy_contre'], ['Taux de victoire', pct, null], ['Tournois', r.tournois, 'tournois'], ['Byes', r.byes || '0', 'byes'], ['Série record', r.serie_max + ' V', 'serie_max'], ['Série en cours', (+r.serie_en_cours > 0 ? r.serie_en_cours + ' V' : +r.serie_en_cours < 0 ? (-r.serie_en_cours) + ' D' : '—'), 'serie_en_cours'], ['Tournois gagnés', r.tournois_gagnes, 'tournois_gagnes'],
   ];
   items.forEach(([l, v, f]) => {
     const box = document.createElement('div');
@@ -437,6 +465,105 @@ dash.draw('table-tournois', (tb) => {
     else { const a = document.createElement('a'); a.href = 'https://challonge.com/fr/' + encodeURIComponent(t.tournoi); a.target = '_blank'; a.rel = 'noopener'; a.textContent = t.tournoi; c5.append(a); }
   });
 });
+</script>
+
+<script>
+(function () {
+  const BADGE_INFO = {
+    'Centurion': '100 matchs joués', 'Vétéran': '250 matchs joués', 'Légende du club': '400 matchs joués',
+    'Assidu': '50 tournois joués', 'Pilier': '100 tournois joués',
+    'Champion': 'au moins un tournoi gagné', 'Multi-champion': '10 tournois gagnés', 'Collectionneur': '25 tournois gagnés',
+    'Roi de la saison': 'n°1 d’une saison terminée', 'Tueur de géants': 'victoire contre un joueur à +200 ELO',
+    'Inarrêtable': '10 victoires d’affilée', 'Sommet 1800': 'a atteint 1800 ELO',
+    'Agro': '12 dégâts infligés par match ou plus', 'Mur': '9 dégâts reçus par match ou moins'
+  };
+  dash.draw('badges-joueur', (el) => {
+    el.replaceChildren();
+    const d = dash.data('classement');
+    if (d.status !== 'ok' || !window.fxState.joueur) return;
+    const r = d.data.find((x) => x.joueur === window.fxState.joueur);
+    if (!r || !r.badges) return;
+    r.badges.split('|').forEach((b) => {
+      const c = document.createElement('span'); c.className = 'fx-badge'; c.textContent = b;
+      c.title = BADGE_INFO[b.split(' ×')[0]] || ''; el.append(c);
+    });
+  });
+  const rec = (pick, fmt) => (el) => {
+    const d = dash.data('classement');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const r = d.data.filter((x) => x.statut !== 'masqué').reduce((a, b) => (pick(b) > pick(a) ? b : a));
+    el.replaceChildren();
+    const n = document.createElement('div'); n.className = 'fx-rec-n'; n.textContent = r.joueur;
+    const t = document.createElement('div'); t.className = 'fx-muted'; t.textContent = fmt(r);
+    el.append(n, t);
+  };
+  dash.draw('rec-serie', rec((r) => +r.serie_max, (r) => r.serie_max + ' victoires (fin le ' + window.fxFmtDate(r.serie_max_date) + ')'));
+  dash.draw('rec-encours', rec((r) => +r.serie_en_cours, (r) => r.serie_en_cours + ' victoires d’affilée'));
+  dash.draw('rec-titres', rec((r) => +r.tournois_gagnes, (r) => r.tournois_gagnes + ' tournois'));
+
+  window.fxVs = { a: null, b: null };
+  const vsSel = (key) => (sel) => {
+    const d = dash.data('classement');
+    if (d.status !== 'ok') { sel.replaceChildren(); return; }
+    const ps = d.data.filter((r) => r.statut !== 'masqué' && +r.matchs > 0).sort((a, b) => +b.elo - +a.elo);
+    if (!window.fxVs.a) window.fxVs.a = ps[0] && ps[0].joueur;
+    if (!window.fxVs.b) window.fxVs.b = ps[1] && ps[1].joueur;
+    sel.replaceChildren(...ps.map((p) => new Option(p.joueur, p.joueur)));
+    sel.value = window.fxVs[key];
+    sel.onchange = () => { window.fxVs[key] = sel.value; dash.draw('vs-res'); };
+  };
+  dash.draw('vs-a', vsSel('a'));
+  dash.draw('vs-b', vsSel('b'));
+  const split = (sc) => { const g = (sc || '').split(',')[0].split('-').map(Number); return g.length === 2 && !isNaN(g[0]) && !isNaN(g[1]) ? g : null; };
+  dash.draw('vs-res', (el) => {
+    const d = dash.data('historique');
+    if (d.status !== 'ok') { if (d.status === 'error') el.textContent = 'Historique indisponible.'; return; }
+    const A = window.fxVs.a, B = window.fxVs.b;
+    el.replaceChildren();
+    if (!A || !B) return;
+    if (A === B) { el.textContent = 'Choisis deux joueurs différents.'; return; }
+    const ms = d.data.filter((m) => (m.joueur1 === A && m.joueur2 === B) || (m.joueur1 === B && m.joueur2 === A))
+      .sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : +y.ronde - +x.ronde));
+    const wa = ms.filter((m) => m.vainqueur === A).length, wb = ms.filter((m) => m.vainqueur === B).length;
+    let da = 0, db = 0;
+    ms.forEach((m) => { const g = split(m.score); if (g) { if (m.joueur1 === A) { da += g[0]; db += g[1]; } else { da += g[1]; db += g[0]; } } });
+    const sc = document.createElement('div'); sc.className = 'fx-vs-score';
+    const side = (name, w, dmg) => {
+      const x = document.createElement('div');
+      const n = document.createElement('div'); n.className = 'who'; n.textContent = name;
+      const b = document.createElement('div'); b.className = 'big'; b.textContent = w;
+      const g = document.createElement('div'); g.className = 'fx-muted'; g.textContent = dmg + ' dégâts infligés';
+      x.append(n, b, g); return x;
+    };
+    const mid = document.createElement('div'); mid.className = 'fx-muted'; mid.textContent = ms.length ? ms.length + ' matchs' : 'Jamais affrontés';
+    sc.append(side(A, wa, da), mid, side(B, wb, db)); el.append(sc);
+    if (!ms.length) return;
+    const wrap = document.createElement('div'); wrap.className = 'fx-tw';
+    const tb = document.createElement('table'); wrap.append(tb);
+    const h = tb.createTHead().insertRow();
+    ['Date', 'Ronde', 'Score', 'Vainqueur'].forEach((t) => { const th = document.createElement('th'); th.textContent = t; h.append(th); });
+    const body = tb.createTBody();
+    ms.forEach((m, k) => {
+      const tr = body.insertRow();
+      if (k >= 10) tr.hidden = true;
+      const g = split(m.score);
+      const s2 = g ? (m.joueur1 === A ? g[0] + ' – ' + g[1] : g[1] + ' – ' + g[0]) : '—';
+      [window.fxFmtDate(m.date), m.ronde, s2, m.vainqueur].forEach((v, i) => {
+        const td = tr.insertCell(); td.textContent = v;
+        if (i === 1) td.className = 'fx-col-ronde';
+        if (i === 3) td.className = m.vainqueur === A ? 'fx-up' : m.vainqueur === B ? 'fx-down' : '';
+      });
+    });
+    h.cells[1].className = 'fx-col-ronde';
+    el.append(wrap);
+    if (ms.length > 10) {
+      const more = document.createElement('button'); more.className = 'dash-select fx-more';
+      more.textContent = 'Voir les ' + (ms.length - 10) + ' matchs plus anciens';
+      more.onclick = () => { body.querySelectorAll('tr[hidden]').forEach((r) => { r.hidden = false; }); more.remove(); };
+      el.append(more);
+    }
+  });
+})();
 </script>
 
 <p class="fx-foot">Mis à jour automatiquement chaque jeudi soir depuis Challonge.</p>
