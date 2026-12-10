@@ -32,10 +32,17 @@ body{background:radial-gradient(ellipse at 50% -10%,#24346e 0%,rgba(11,16,36,0) 
 .fx tr.fx-sel td{color:#bfe4ff}
 .fx a{color:var(--accent)!important}
 .fx-h2h-score{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
-.fx-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--cds-gap-md)}
-.fx-badge{position:relative;cursor:help;outline:none;font-size:var(--cds-font-size-caption);padding:3px 10px;border-radius:999px;border:1px solid rgba(230,195,106,.55);color:var(--gold);background:rgba(230,195,106,.08);white-space:nowrap}
-.fx-badge[data-tip]:hover::after,.fx-badge[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:10;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 10px;color:var(--color-fg);white-space:normal;width:max-content;max-width:220px}
-.fx-badge:focus{border-color:var(--gold)}
+.fx-badges{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 var(--cds-gap-md)}
+.fx-badge{position:relative;cursor:help;outline:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:74px;text-align:center}
+.fx-medal{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3b5bb0 0%,#1a2758 60%,#0f1736 100%);border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(230,195,106,.15),0 0 14px rgba(111,195,255,.25),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+.fx-medal svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(230,195,106,.45))}
+.fx-medal-n{position:absolute;right:-6px;bottom:-4px;background:var(--gold);color:#0b1024;font-size:10px;font-weight:700;border-radius:999px;padding:1px 5px;line-height:1.3}
+.fx-medal-l{font-size:11px;line-height:1.2;color:var(--color-fg-muted)}
+.fx-badge:hover .fx-medal,.fx-badge:focus .fx-medal{transform:translateY(-2px) scale(1.05)}
+.fx-badge[data-tip]:hover::after,.fx-badge[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:50%;transform:translateX(-50%);text-align:left;font-size:var(--cds-font-size-caption);top:calc(100% + 6px);z-index:10;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 10px;color:var(--color-fg);white-space:normal;width:max-content;max-width:220px}
+.fx-badge.fx-tip-l[data-tip]::after{left:0;transform:none}
+.fx-badge.fx-tip-r[data-tip]::after{left:auto;right:0;transform:none}
+.fx-badge:focus .fx-medal{box-shadow:0 0 0 3px rgba(230,195,106,.45),0 0 14px rgba(111,195,255,.35)}
 .fx-rec-n{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);color:#bfe4ff}
 .fx-vs-pick{display:flex;gap:var(--cds-gap-sm);align-items:center;flex-wrap:wrap}
 .fx-vs-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--cds-gap-md);margin:var(--cds-gap-md) 0;text-align:center}
@@ -473,6 +480,22 @@ dash.draw('table-tournois', (tb) => {
     'Inarrêtable': '10 victoires d’affilée', 'Sommet 1800': 'a atteint 1800 ELO',
     'Agro': '12 dégâts infligés par match ou plus', 'Mur': '9 dégâts reçus par match ou moins'
   };
+  const ICON = {
+    'Centurion': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+    'Vétéran': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8.5l1.2 2.5 2.7.3-2 1.9.6 2.7-2.5-1.4-2.5 1.4.6-2.7-2-1.9 2.7-.3z"/>',
+    'Légende du club': '<path d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z"/><circle cx="12" cy="12" r="2"/>',
+    'Assidu': '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2.2 2 4.8-4.5"/>',
+    'Pilier': '<path d="M5 20h14M6 17h12M7 17V8M12 17V8M17 17V8M4 8h16L12 3z"/>',
+    'Champion': '<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4"/><path d="M12 13v4M8.5 20h7M9.5 17h5"/>',
+    'Multi-champion': '<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4"/><path d="M12 13v4M8.5 20h7M9.5 17h5"/><path d="M12 5.5l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z"/>',
+    'Collectionneur': '<path d="M12 2l5 6-5 14-5-14z"/><path d="M7 8h10M12 2v20"/>',
+    'Roi de la saison': '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
+    'Tueur de géants': '<path d="M14.5 3H21v6.5L10 20.5 3.5 14z"/><path d="M7 13l4 4M4 20l3-3"/>',
+    'Inarrêtable': '<path d="M12 21c-4 0-6.5-2.7-6.5-6.2 0-3.6 2.7-5.6 3.8-8.8 2.4 1.4 3.4 3.6 3.2 5.6 1.2-.7 1.9-2 2-3.6 2.4 1.9 4 4.3 4 6.8C18.5 18.3 16 21 12 21z"/>',
+    'Sommet 1800': '<path d="M2.5 20L9 8l3.5 6 2.5-4 6.5 10z"/><path d="M9 8l1.6 3M15 10l-1 1.6"/>',
+    'Agro': '<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+    'Mur': '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>'
+  };
   dash.draw('badges-joueur', (el) => {
     el.replaceChildren();
     const d = dash.data('classement');
@@ -480,8 +503,21 @@ dash.draw('table-tournois', (tb) => {
     const r = d.data.find((x) => x.joueur === window.fxState.joueur);
     if (!r || !r.badges) return;
     r.badges.split('|').forEach((b) => {
-      const c = document.createElement('span'); c.className = 'fx-badge'; c.textContent = b;
-      c.dataset.tip = BADGE_INFO[b.split(' ×')[0]] || ''; c.tabIndex = 0; el.append(c);
+      const [nom, mult] = b.split(' ×');
+      const c = document.createElement('span'); c.className = 'fx-badge'; c.tabIndex = 0;
+      c.dataset.tip = nom + (mult ? ' (×' + mult + ')' : '') + ' : ' + (BADGE_INFO[nom] || '');
+      c.setAttribute('aria-label', c.dataset.tip);
+      const m = document.createElement('span'); m.className = 'fx-medal';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = ICON[nom] || '<circle cx="12" cy="12" r="8"/>'; // icônes fixes, définies ci-dessus
+      m.append(svg);
+      if (mult) { const x = document.createElement('span'); x.className = 'fx-medal-n'; x.textContent = '×' + mult; m.append(x); }
+      const l = document.createElement('span'); l.className = 'fx-medal-l'; l.textContent = nom;
+      c.append(m, l); el.append(c);
+      const place = () => { const b = c.getBoundingClientRect(), w = document.documentElement.clientWidth;
+        c.classList.toggle('fx-tip-r', b.left + b.width / 2 + 115 > w); c.classList.toggle('fx-tip-l', b.left + b.width / 2 - 115 < 0); };
+      c.addEventListener('pointerenter', place); c.addEventListener('focus', place);
     });
   });
 
