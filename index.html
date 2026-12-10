@@ -33,7 +33,9 @@ body{background:radial-gradient(ellipse at 50% -10%,#24346e 0%,rgba(11,16,36,0) 
 .fx a{color:var(--accent)!important}
 .fx-h2h-score{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
 .fx-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--cds-gap-md)}
-.fx-badge{font-size:var(--cds-font-size-caption);padding:3px 10px;border-radius:999px;border:1px solid rgba(230,195,106,.55);color:var(--gold);background:rgba(230,195,106,.08);white-space:nowrap}
+.fx-badge{position:relative;cursor:help;outline:none;font-size:var(--cds-font-size-caption);padding:3px 10px;border-radius:999px;border:1px solid rgba(230,195,106,.55);color:var(--gold);background:rgba(230,195,106,.08);white-space:nowrap}
+.fx-badge[data-tip]:hover::after,.fx-badge[data-tip]:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:10;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 10px;color:var(--color-fg);white-space:normal;width:max-content;max-width:220px}
+.fx-badge:focus{border-color:var(--gold)}
 .fx-rec-n{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);color:#bfe4ff}
 .fx-vs-pick{display:flex;gap:var(--cds-gap-sm);align-items:center;flex-wrap:wrap}
 .fx-vs-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--cds-gap-md);margin:var(--cds-gap-md) 0;text-align:center}
@@ -136,12 +138,6 @@ window.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById(
     <div class="fx-card"><div class="fx-kpi-l">Matchs joués</div><div class="fx-kpi-v dash-skeleton" data-draw="k-m" data-source="totaux" data-field="matchs" data-row="0">—</div></div>
     <div class="fx-card"><div class="fx-kpi-l">Joueurs classés</div><div class="fx-kpi-v dash-skeleton" data-draw="k-a" data-source="totaux" data-field="actifs" data-row="0">—</div></div>
     <div class="fx-card"><div class="fx-kpi-l">Joueurs depuis 2021</div><div class="fx-kpi-v dash-skeleton" data-draw="k-j" data-source="totaux" data-field="joueurs" data-row="0">—</div></div>
-  </section>
-
-  <section class="fx-kpis" id="records">
-    <div class="fx-card"><div class="fx-kpi-l">Plus longue série de victoires</div><div class="fx-rec" data-draw="rec-serie" data-source="classement">—</div></div>
-    <div class="fx-card"><div class="fx-kpi-l">Meilleure série en cours</div><div class="fx-rec" data-draw="rec-encours" data-source="classement">—</div></div>
-    <div class="fx-card"><div class="fx-kpi-l">Plus de tournois gagnés</div><div class="fx-rec" data-draw="rec-titres" data-source="classement">—</div></div>
   </section>
 
   <section id="classement">
@@ -485,21 +481,9 @@ dash.draw('table-tournois', (tb) => {
     if (!r || !r.badges) return;
     r.badges.split('|').forEach((b) => {
       const c = document.createElement('span'); c.className = 'fx-badge'; c.textContent = b;
-      c.title = BADGE_INFO[b.split(' ×')[0]] || ''; el.append(c);
+      c.dataset.tip = BADGE_INFO[b.split(' ×')[0]] || ''; c.tabIndex = 0; el.append(c);
     });
   });
-  const rec = (pick, fmt) => (el) => {
-    const d = dash.data('classement');
-    if (d.status !== 'ok') { el.textContent = '—'; return; }
-    const r = d.data.filter((x) => x.statut !== 'masqué').reduce((a, b) => (pick(b) > pick(a) ? b : a));
-    el.replaceChildren();
-    const n = document.createElement('div'); n.className = 'fx-rec-n'; n.textContent = r.joueur;
-    const t = document.createElement('div'); t.className = 'fx-muted'; t.textContent = fmt(r);
-    el.append(n, t);
-  };
-  dash.draw('rec-serie', rec((r) => +r.serie_max, (r) => r.serie_max + ' victoires (fin le ' + window.fxFmtDate(r.serie_max_date) + ')'));
-  dash.draw('rec-encours', rec((r) => +r.serie_en_cours, (r) => r.serie_en_cours + ' victoires d’affilée'));
-  dash.draw('rec-titres', rec((r) => +r.tournois_gagnes, (r) => r.tournois_gagnes + ' tournois'));
 
   window.fxVs = { a: null, b: null };
   const vsSel = (key) => (sel) => {
