@@ -47,7 +47,8 @@ Cedric;Guillaume;1;0
 Cedric;Hanami;1;0
 Cedric;Hicham;6;1
 Cedric;Hugues;27;21
-Cedric;Jerome;28;23
+Cedric;Jerome;30;23
+Cedric;Jeromme;1;0
 Cedric;Jose;12;0
 Cedric;Jun;1;0
 Cedric;Justin;1;0
@@ -83,7 +84,7 @@ Clotaire;Nico;0;1
 Clotaire;Theo;0;1
 Criss;Cedric;0;3
 Criss;Hicham;1;3
-Criss;Hugues;1;2
+Criss;Hugues;1;5
 Criss;Jerome;0;2
 Criss;Lucien;1;1
 Criss;Matheis;2;0
@@ -150,7 +151,7 @@ Hugues;Adrien;1;1
 Hugues;Artemis;1;0
 Hugues;Arthur;2;0
 Hugues;Cedric;21;27
-Hugues;Criss;2;1
+Hugues;Criss;5;1
 Hugues;Flash;2;0
 Hugues;Gabriel;7;1
 Hugues;Hanami;1;1
@@ -173,7 +174,7 @@ Hugues;Theo;17;13
 Hugues;Yann;1;0
 Jerome;Arthur;2;0
 Jerome;Aurelien;2;1
-Jerome;Cedric;23;28
+Jerome;Cedric;23;30
 Jerome;Criss;2;0
 Jerome;Flash;0;1
 Jerome;Gabriel;8;3
@@ -196,6 +197,7 @@ Jerome;Tahadee;1;0
 Jerome;Theo;15;23
 Jerome;Tom;0;1
 Jerome;Yvann;1;0
+Jeromme;Cedric;0;1
 Jose;Adrien;0;1
 Jose;Anthony;0;1
 Jose;Cedric;0;12
