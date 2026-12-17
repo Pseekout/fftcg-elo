@@ -10,7 +10,9 @@ ALIAS={ # [H5] fusion des fautes de frappe évidentes, à valider
  'Higues':'Hugues','Chris':'Criss','Thei':'Theo','Flashbulb':'Flash','Loic':'Flash','Kaishun':'Cedric','Ivan':'Yvann','Kim':'Kimberley','Luca':'Luka','Nico Beauvois':'Nico','Icham':'Hicham','Kevib':'Kevin','Cryss':'Criss','Pierre-Cle':'Pierre-Clement',
 }
 EXCLUS_NOMS={'A','H','V','Hk','Nouveau'}      # [H6] tournoi test 26/10/2023 (A,H,V,Hk) + 'Nouveau' anonyme
+EXCLUS_TOURNOIS={18864910,18865095,18865172}  # 17/12/2026 : essais ratés sur Challonge, remplacés par manuel/2026-12-17.csv (Cédric)
 T=[json.load(open(f))['tournament'] for f in glob.glob(CACHE+'/t/*.json')]
+T=[t for t in T if t['id'] not in EXCLUS_TOURNOIS]
 # Tournois saisis à la main : manuel/AAAA-MM-JJ.csv, lignes « ronde;joueur1;joueur2;vainqueur[;score] »
 # (score facultatif « 14-6 », dégâts joueur1-joueur2) ; bye : « ronde;joueur;BYE; » (compté à part, hors ELO)
 import os
