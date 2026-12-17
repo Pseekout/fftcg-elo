@@ -11,16 +11,18 @@ ALIAS={ # [H5] fusion des fautes de frappe évidentes, à valider
 }
 EXCLUS_NOMS={'A','H','V','Hk','Nouveau'}      # [H6] tournoi test 26/10/2023 (A,H,V,Hk) + 'Nouveau' anonyme
 T=[json.load(open(f))['tournament'] for f in glob.glob(CACHE+'/t/*.json')]
-# Tournois saisis à la main : manuel/AAAA-MM-JJ.csv, lignes « ronde;joueur1;joueur2;vainqueur »
+# Tournois saisis à la main : manuel/AAAA-MM-JJ.csv, lignes « ronde;joueur1;joueur2;vainqueur[;score] »
+# (score facultatif « 14-6 », dégâts joueur1-joueur2) ; bye : « ronde;joueur;BYE; » (compté à part, hors ELO)
 import os
 for f in sorted(glob.glob(os.path.join(os.path.dirname(CACHE.rstrip('/')),'manuel','*.csv'))):
   date=os.path.basename(f)[:10]; ids={}; ms=[]
   for line in open(f,encoding='utf-8'):
     c=[x.strip() for x in line.split(';')]
     if len(c)<4 or not c[0].isdigit(): continue
+    if c[2].upper()=='BYE': ids.setdefault(c[1],len(ids)+1); continue
     for n in c[1:3]: ids.setdefault(n,len(ids)+1)
-    ms.append({'match':{'round':int(c[0]),'player1_id':ids[c[1]],'player2_id':ids[c[2]],'winner_id':ids.get(c[3]),'scores_csv':'','state':'complete'}})
-  T.append({'id':'manuel-'+date,'url':'manuel-'+date,'started_at':date+'T20:00:00','created_at':date,'state':'complete',
+    ms.append({'match':{'round':int(c[0]),'player1_id':ids[c[1]],'player2_id':ids[c[2]],'winner_id':ids.get(c[3]),'scores_csv':c[4] if len(c)>4 else '','state':'complete'}})
+  T.append({'id':'manuel-'+date,'url':'manuel-'+date,'started_at':date+'T20:00:00','created_at':date,'state':'complete','tournament_type':'swiss',
     'participants':[{'participant':{'id':i,'name':n,'final_rank':None}} for n,i in ids.items()],'matches':ms})
 T=[t for t in T if not any('&' in p['participant']['name'] for p in t['participants'])]  # [H8] 2v2 exclu
 T.sort(key=lambda t:t['started_at'] or t['created_at'])
