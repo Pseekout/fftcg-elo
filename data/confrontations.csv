@@ -225,7 +225,6 @@ Jerome;Hicham;3;0
 Jerome;Hugues;15;10
 Jerome;Kevin;1;1
 Jerome;Kimberley;4;0
-Jerome;Layvu;1;0
 Jerome;Lucien;10;2
 Jerome;Luka;2;1
 Jerome;Maokan;1;0
@@ -235,7 +234,7 @@ Jerome;Nico;27;18
 Jerome;Olwen;1;0
 Jerome;Opie;3;2
 Jerome;Pierrick;0;1
-Jerome;Souhil;15;3
+Jerome;Souhil;16;3
 Jerome;Tahadee;1;0
 Jerome;Theo;15;23
 Jerome;Tom;0;1
@@ -294,9 +293,6 @@ Kimberley;Nico;1;1
 Kimberley;Opie;0;1
 Kimberley;Souhil;0;1
 Kimberley;Theo;0;4
-Layvu;Jerome;0;1
-Layvu;Lucien;0;1
-Layvu;Yvann;1;0
 Liokin;Cedric;0;1
 Liokin;Nico;0;1
 Louis;Cedric;0;3
@@ -320,7 +316,6 @@ Lucien;Hugues;6;10
 Lucien;Jerome;2;10
 Lucien;Jose;4;0
 Lucien;Kevin;2;8
-Lucien;Layvu;1;0
 Lucien;Louis;0;1
 Lucien;Luka;3;1
 Lucien;Matheis;3;1
@@ -329,7 +324,7 @@ Lucien;Nico;13;14
 Lucien;Noirneige;1;0
 Lucien;Opie;3;3
 Lucien;Perle;1;0
-Lucien;Souhil;7;0
+Lucien;Souhil;8;0
 Lucien;Stephanie;1;0
 Lucien;Theo;13;14
 Luka;Arthur;1;0
@@ -490,11 +485,11 @@ Souhil;Gabriel;3;1
 Souhil;Hanami;1;1
 Souhil;Hicham;1;1
 Souhil;Hugues;2;7
-Souhil;Jerome;3;15
+Souhil;Jerome;3;16
 Souhil;Jose;1;0
 Souhil;Kevin;2;3
 Souhil;Kimberley;1;0
-Souhil;Lucien;0;7
+Souhil;Lucien;0;8
 Souhil;Luka;5;2
 Souhil;Matheis;6;4
 Souhil;Nico;10;15
@@ -504,7 +499,7 @@ Souhil;Opie;3;4
 Souhil;Perle;1;0
 Souhil;Tahadee;1;0
 Souhil;Theo;2;24
-Souhil;Yvann;2;2
+Souhil;Yvann;3;2
 Stephanie;Gabriel;1;0
 Stephanie;Hugues;0;1
 Stephanie;Lucien;0;1
@@ -562,8 +557,7 @@ Yann;Hugues;0;1
 Yvann;Criss;0;1
 Yvann;Hicham;2;3
 Yvann;Jerome;0;1
-Yvann;Layvu;0;1
 Yvann;Matheis;0;1
 Yvann;Nico;0;2
-Yvann;Souhil;2;2
+Yvann;Souhil;2;3
 Yvann;Theo;0;3
