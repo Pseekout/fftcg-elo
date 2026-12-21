@@ -27,5 +27,18 @@ PY
     n=$((n+1)); echo "téléchargé $id"
   done
 done
+# Tournois d'autres organisateurs (externes.txt, un lien Challonge par ligne), téléchargés une seule fois
+mkdir -p $C/externes
+while read -r l; do
+  slug=$(echo "$l" | sed -E 's/#.*//; s#^https?://##; s#^[^/]*challonge\.com/##; s#^[a-z][a-z]/##; s#/.*##; s/[[:space:]]//g')
+  [ -z "$slug" ] && continue
+  [ -e "$C/externes/$slug" ] && continue
+  if curl -sf "https://api.challonge.com/v1/tournaments/$slug.json?api_key=$K&include_participants=1&include_matches=1" -o /tmp/ext.json; then
+    id=$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["tournament"]["id"])' /tmp/ext.json)
+    [ -e "$C/t/$id.json" ] || cp /tmp/ext.json "$C/t/$id.json"
+    echo "$id" > "$C/externes/$slug"; echo "externe $slug -> $id"
+  else echo "externe $slug : échec (privé ou introuvable ?)"; fi
+  n=$((n+1))
+done < externes.txt
 echo "requêtes Challonge : $n"
 python3 -I scripts/elo.py "$PWD/$C" "$PWD/data"

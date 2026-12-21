@@ -5,7 +5,7 @@ on:
     - cron: "0 7 * * 5"     # filet de sécurité : vendredi 8h (Paris, hiver), si GitHub a sauté le créneau du jeudi
   workflow_dispatch: {}      # bouton « Run workflow » pour lancer à la main
   push:
-    paths: ["manuel/**", "scripts/elo.py"]   # recalcul après ajout d'un tournoi manuel ou d'une correction
+    paths: ["manuel/**", "scripts/elo.py", "scripts/update.sh", "externes.txt"]   # recalcul après ajout d'un tournoi manuel ou d'une correction
 permissions:
   contents: write
 jobs:
