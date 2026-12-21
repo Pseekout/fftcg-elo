@@ -1,4 +1,17 @@
 date;tournoi;joueurs;matchs;vainqueur;etat
+2020-07-01;fftcg_abj_draft;9;16;Nico;clôturé
+2020-07-07;fftcg_abj_construit;9;16;Cedric;clôturé
+2020-07-16;fftcg_abj_construit_2;4;4;Nico;clôturé
+2020-07-21;fftcg_abj_construit_3;8;12;Cedric;clôturé
+2020-07-28;fftcg_abj_construit_4;6;9;Kevin;clôturé
+2020-08-05;fftcg_abj_construit_5;7;9;Lucien;clôturé
+2020-09-09;fftcg_abj_construit_7;7;9;Kevin;clôturé
+2020-09-16;fftcg_abj_construit_8;6;9;Cedric;clôturé
+2020-09-22;fftcg_abj_construit_9;7;9;Theo;clôturé
+2020-09-30;fftcg_abj_construit_10;7;9;Kevin;clôturé
+2021-06-26;fftcg_abj_construit_14;6;9;Kevin;clôturé
+2021-07-16;fftcg_abj_construit_17;9;13;Lucien;clôturé
+2021-07-31;fftcg_ap_opus_xiv_abj;6;6;Lucien;clôturé
 2021-12-11;2avki9j8;5;6;Cedric / Theo;non clôturé
 2022-01-07;wcjoc9a2;5;4;Hugues;non clôturé
 2022-01-21;gd4o1unu;5;6;Cedric;non clôturé
@@ -115,6 +128,7 @@ date;tournoi;joueurs;matchs;vainqueur;etat
 2025-08-30;e86rxv22;9;12;Theo;clôturé
 2025-09-04;1yp5jar1;8;12;Jerome;clôturé
 2025-09-11;iumjwky;5;6;Opie;clôturé
+2025-10-03;11vzoi6r;6;8;Souhil;non clôturé
 2025-10-10;pmeexw8n;6;9;Jerome;clôturé
 2025-10-23;verl6nd1;6;9;Cedric;clôturé
 2025-10-31;6z27494r;8;12;Jerome;clôturé
@@ -137,6 +151,7 @@ date;tournoi;joueurs;matchs;vainqueur;etat
 2026-07-30;1jk1yd7l;8;12;Cedric;non clôturé
 2026-08-21;q57berbn;8;12;Jerome;non clôturé
 2026-08-28;q7ioxitz;8;12;Theo;clôturé
+2026-08-29;rffswfaw;10;20;Théo;clôturé
 2026-09-04;kawhstcz;10;20;Jerome;clôturé
 2026-09-10;dvkr7whf;6;9;Theo;clôturé
 2026-09-24;c8ftsnln;8;12;Jerome;clôturé
