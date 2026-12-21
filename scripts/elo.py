@@ -10,6 +10,7 @@ ALIAS={ # [H5] fusion des fautes de frappe évidentes, à valider
  # Tournois ABJ (autre orga, externes.txt) : pseudos donnés par Cédric le 21/12/2026
  'Didier':'Hugues','Holden':'Hugues','Lastdreamer':'Lucien','Cryoslinger':'Theo','masagame':'Kevin','Malipit':'Nico',
  'Kellox':'Jose','NoireNeige':'Cassandre','Epsyrale':'Luka','Celice':'Cécile',
+ 'Kelloxx':'Jose','Keloxx':'Jose','Espyrale':'Luka','Théo':'Theo','Kévin':'Kevin','Mathéis':'Matheis','Chang Wei':'Chang-Wei','Nicolas':'Nico',  # variantes vues dans ces tournois ; Nicolas=Nico supposé
  'Higues':'Hugues','Chris':'Criss','Thei':'Theo','Flashbulb':'Flash','Loic':'Flash','Kaishun':'Cedric','Ivan':'Yvann','Kim':'Kimberley','Luca':'Luka','Nico Beauvois':'Nico','Icham':'Hicham','Kevib':'Kevin','Cryss':'Criss','Pierre-Cle':'Pierre-Clement',
 }
 EXCLUS_NOMS={'A','H','V','Hk','Nouveau'}      # [H6] tournoi test 26/10/2023 (A,H,V,Hk) + 'Nouveau' anonyme
