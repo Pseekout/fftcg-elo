@@ -7,6 +7,9 @@ TOUJOURS_AFFICHES=set(); MASQUES=set(); HORS_CLASSEMENT={'Flash'}  # décision C
 ALIAS={ # [H5] fusion des fautes de frappe évidentes, à valider
  'Ced':'Cedric','Cedri':'Cedric','Cedrix':'Cedric','Cefric':'Cedric','Czdric':'Cedric','Cédric':'Cedric',
  'Jérôme':'Jerome','José':'Jose','José 3-0':'Jose','Matteis':'Matheis','Mattheid':'Matheis','Mattheirs':'Matheis','Mattheis':'Matheis',
+ # Tournois ABJ (autre orga, externes.txt) : pseudos donnés par Cédric le 21/12/2026
+ 'Didier':'Hugues','Holden':'Hugues','Lastdreamer':'Lucien','Cryoslinger':'Theo','masagame':'Kevin','Malipit':'Nico',
+ 'Kellox':'Jose','NoireNeige':'Cassandre','Epsyrale':'Luka','Celice':'Cécile',
  'Higues':'Hugues','Chris':'Criss','Thei':'Theo','Flashbulb':'Flash','Loic':'Flash','Kaishun':'Cedric','Ivan':'Yvann','Kim':'Kimberley','Luca':'Luka','Nico Beauvois':'Nico','Icham':'Hicham','Kevib':'Kevin','Cryss':'Criss','Pierre-Cle':'Pierre-Clement',
 }
 EXCLUS_NOMS={'A','H','V','Hk','Nouveau'}      # [H6] tournoi test 26/10/2023 (A,H,V,Hk) + 'Nouveau' anonyme
@@ -39,7 +42,8 @@ def degats(sc):
     a,b=sc.split(',')[0].split('-'); return int(a),int(b)
   except Exception: return None
 GP=collections.Counter(); GC=collections.Counter(); GN=collections.Counter(); BYE=collections.Counter(); GIANT=collections.Counter(); SEQ=collections.defaultdict(list)
-def canon(n): n=n.strip(); return ALIAS.get(n,n)
+ALIAS_MIN={k.lower():v for k,v in ALIAS.items()}
+def canon(n): n=n.strip(); return ALIAS.get(n,ALIAS_MIN.get(n.lower(),n))
 for t in T:
   date=(t['started_at'] or t['created_at'])[:10]
   pid={}
