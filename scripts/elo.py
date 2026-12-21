@@ -9,7 +9,7 @@ ALIAS={ # [H5] fusion des fautes de frappe évidentes, à valider
  'Jérôme':'Jerome','José':'Jose','José 3-0':'Jose','Matteis':'Matheis','Mattheid':'Matheis','Mattheirs':'Matheis','Mattheis':'Matheis',
  # Tournois ABJ (autre orga, externes.txt) : pseudos donnés par Cédric le 21/12/2026
  'Didier':'Hugues','Holden':'Hugues','Lastdreamer':'Lucien','Cryoslinger':'Theo','masagame':'Kevin','Malipit':'Nico',
- 'Kellox':'Jose','NoireNeige':'Cassandre','Epsyrale':'Luka','Celice':'Cécile','Mat':'Matheis','Misoukz':'Jerome',
+ 'Kellox':'Jose','NoireNeige':'Cassandre','Epsyrale':'Luka','Celice':'Cécile','Mat':'Matheis','Misoukz':'Jerome','Cryo':'Theo',
  'Kelloxx':'Jose','Keloxx':'Jose','Espyrale':'Luka','Théo':'Theo','Kévin':'Kevin','Mathéis':'Matheis','Chang Wei':'Chang-Wei','Nicolas':'Nico',  # variantes vues dans ces tournois (Nicolas=Nico confirmé)
  'Higues':'Hugues','Chris':'Criss','Thei':'Theo','Flashbulb':'Flash','Loic':'Flash','Kaishun':'Cedric','Ivan':'Yvann','Kim':'Kimberley','Luca':'Luka','Nico Beauvois':'Nico','Icham':'Hicham','Kevib':'Kevin','Cryss':'Criss','Pierre-Cle':'Pierre-Clement',
 }

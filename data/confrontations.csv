@@ -97,7 +97,6 @@ Clotaire;Nico;0;1
 Clotaire;Theo;0;1
 Criss;Cedric;0;4
 Criss;Chang-Wei;1;0
-Criss;Cryo;0;1
 Criss;Hicham;1;3
 Criss;Hugues;1;2
 Criss;Jerome;0;3
@@ -106,11 +105,8 @@ Criss;Lucien;2;1
 Criss;Matheis;2;0
 Criss;Nico;2;3
 Criss;Souhil;3;4
-Criss;Theo;1;2
+Criss;Theo;1;3
 Criss;Yvann;1;0
-Cryo;Criss;1;0
-Cryo;Hugues;1;0
-Cryo;Lucien;1;0
 Cécile;Cassandre;0;1
 Cécile;Cedric;0;1
 Cécile;Hugues;0;1
@@ -193,7 +189,6 @@ Hugues;Artemis;1;0
 Hugues;Arthur;2;0
 Hugues;Cedric;21;31
 Hugues;Criss;2;1
-Hugues;Cryo;0;1
 Hugues;Cécile;1;0
 Hugues;Fagorna;0;1
 Hugues;Flash;2;0
@@ -216,7 +211,7 @@ Hugues;Perle;3;1
 Hugues;Pierrick;0;1
 Hugues;Souhil;7;2
 Hugues;Stephanie;1;0
-Hugues;Theo;18;13
+Hugues;Theo;18;14
 Hugues;Yann;1;0
 Jerome;Arthur;2;0
 Jerome;Aurelien;2;1
@@ -316,7 +311,6 @@ Lucien;Beldaf;1;0
 Lucien;Cassandre;2;0
 Lucien;Cedric;8;22
 Lucien;Criss;1;2
-Lucien;Cryo;0;1
 Lucien;Cécile;1;0
 Lucien;Fagorna;1;0
 Lucien;Flash;0;1
@@ -337,7 +331,7 @@ Lucien;Opie;3;3
 Lucien;Perle;1;0
 Lucien;Souhil;7;0
 Lucien;Stephanie;1;0
-Lucien;Theo;13;13
+Lucien;Theo;13;14
 Luka;Arthur;1;0
 Luka;Cedric;0;6
 Luka;Flash;0;1
@@ -526,7 +520,7 @@ Theo;Cedric;34;44
 Theo;Chang-Wei;1;0
 Theo;Chloé;1;0
 Theo;Clotaire;1;0
-Theo;Criss;2;1
+Theo;Criss;3;1
 Theo;Dysprosium;0;1
 Theo;Esteban;1;0
 Theo;Fagorna;1;0
@@ -535,14 +529,14 @@ Theo;Franck;1;0
 Theo;Gabriel;6;1
 Theo;Hanami;0;1
 Theo;Hicham;5;0
-Theo;Hugues;13;18
+Theo;Hugues;14;18
 Theo;Jerome;23;15
 Theo;Jose;5;2
 Theo;Jun;0;1
 Theo;Kevin;4;4
 Theo;Kimberley;4;0
 Theo;Louis;1;0
-Theo;Lucien;13;13
+Theo;Lucien;14;13
 Theo;Luka;5;1
 Theo;Marine;1;0
 Theo;Matheis;11;2
