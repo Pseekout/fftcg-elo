@@ -1,12 +1,12 @@
 rang;joueur;elo;pic;matchs;V;D;N;tournois;premier;dernier;statut;degats_pour;degats_contre;diff_degats;moy_pour;moy_contre;moy_diff;byes;serie_max;serie_max_date;serie_en_cours;tournois_gagnes;badges
-1;Jerome;1769;1806;269;165;104;0;96;2024-02-10;2026-12-17;actif;3014;2364;650;11.2;8.8;2.4;19;10;2025-11-27;2;21;Vétéran|Assidu|Multi-champion|Roi de la saison|Tueur de géants ×8|Inarrêtable|Sommet 1800|Mur
-2;Theo;1755;1792;365;226;139;0;129;2020-07-01;2026-12-10;actif;4087;3642;445;11.2;10.0;1.2;18;11;2026-07-03;-1;32;Vétéran|Pilier|Collectionneur|Tueur de géants ×3|Inarrêtable
-3;Cedric;1748;1830;463;335;128;0;162;2020-07-01;2026-12-17;actif;5581;4051;1530;12.1;8.7;3.3;17;15;2024-10-04;4;49;Légende du club|Pilier|Collectionneur|Roi de la saison ×2|Inarrêtable|Sommet 1800|Agro|Mur
+1;Theo;1770;1792;367;228;139;0;130;2020-07-01;2026-12-23;actif;4116;3664;452;11.2;10.0;1.2;19;11;2026-07-03;2;32;Vétéran|Pilier|Collectionneur|Tueur de géants ×3|Inarrêtable
+2;Cedric;1766;1830;466;338;128;0;163;2020-07-01;2026-12-23;actif;5626;4064;1562;12.1;8.7;3.4;17;15;2024-10-04;7;50;Légende du club|Pilier|Collectionneur|Roi de la saison ×2|Inarrêtable|Sommet 1800|Agro|Mur
+3;Jerome;1752;1806;272;166;106;0;97;2024-02-10;2026-12-23;actif;3040;2393;647;11.2;8.8;2.4;19;10;2025-11-27;-2;21;Vétéran|Assidu|Multi-champion|Roi de la saison|Tueur de géants ×8|Inarrêtable|Sommet 1800|Mur
 4;Hugues;1603;1785;237;147;89;1;87;2020-07-01;2026-12-17;actif;2739;2252;487;11.6;9.5;2.1;17;14;2022-07-01;-1;18;Centurion|Assidu|Multi-champion|Roi de la saison|Inarrêtable
 ;Opie;1590;1657;76;41;35;0;27;2023-04-07;2025-09-11;inactif;654;641;13;8.6;8.4;0.2;5;4;2023-07-26;3;4;Champion|Tueur de géants ×2|Mur
 ;Pierrick;1570;1570;3;3;0;0;1;2024-06-02;2024-06-02;provisoire;21;1;20;7.0;0.3;6.7;0;3;2024-06-02;3;1;Champion
 ;Nico Larrouy;1567;1567;3;3;0;0;1;2022-05-07;2022-05-07;provisoire;42;31;11;14.0;10.3;3.7;0;3;2022-05-07;3;1;Champion|Tueur de géants
-5;Nico;1544;1610;406;164;241;1;155;2020-07-01;2026-12-17;actif;3664;4404;-740;9.0;10.8;-1.8;49;7;2026-04-24;-2;12;Légende du club|Pilier|Multi-champion|Tueur de géants ×22
+5;Nico;1535;1610;408;164;243;1;156;2020-07-01;2026-12-23;actif;3678;4433;-755;9.0;10.9;-1.9;50;7;2026-04-24;-4;12;Légende du club|Pilier|Multi-champion|Tueur de géants ×22
 ;Hanami;1534;1563;8;4;4;0;2;2025-04-18;2025-08-15;inactif;72;74;-2;9.0;9.2;-0.2;0;2;2025-04-18;1;0;Tueur de géants ×2
 ;Dysprosium;1534;1534;2;2;0;0;1;2023-02-11;2023-02-11;provisoire;28;17;11;14.0;8.5;5.5;0;2;2023-02-11;2;0;
 ;Jun;1533;1533;3;2;1;0;1;2022-05-07;2022-05-07;provisoire;49;43;6;16.3;14.3;2.0;0;1;2022-05-07;1;0;
@@ -44,9 +44,9 @@ rang;joueur;elo;pic;matchs;V;D;N;tournois;premier;dernier;statut;degats_pour;deg
 ;Adrien;1457;1514;14;5;9;0;5;2021-07-16;2022-04-29;inactif;148;178;-30;10.6;12.7;-2.1;2;2;2022-02-08;-2;0;
 ;Luka;1455;1487;52;17;35;0;20;2020-09-09;2025-10-03;inactif;404;531;-127;7.8;10.2;-2.4;10;3;2025-10-03;-1;0;Tueur de géants ×2
 ;Louis;1452;1481;10;2;8;0;4;2023-05-05;2023-11-15;inactif;50;97;-47;5.0;9.7;-4.7;2;1;2023-07-26;-1;0;
-11;Souhil;1452;1538;177;56;120;1;65;2023-04-22;2026-12-10;actif;1487;1953;-466;8.4;11.0;-2.6;22;4;2025-04-11;1;2;Centurion|Assidu|Champion|Tueur de géants ×8
 ;Noah;1450;1472;2;0;2;0;1;2024-06-13;2024-06-13;provisoire;13;28;-15;6.5;14.0;-7.5;1;0;;-2;0;
 ;Beldaf;1447;1481;3;0;3;0;1;2024-02-10;2024-02-10;provisoire;3;18;-15;1.0;6.0;-5.0;0;0;;-3;0;
+11;Souhil;1446;1538;179;56;122;1;66;2023-04-22;2026-12-23;actif;1497;1984;-487;8.4;11.1;-2.7;23;4;2025-04-11;-2;2;Centurion|Assidu|Champion|Tueur de géants ×8
 ;Mickael;1433;1478;4;0;4;0;2;2021-07-16;2021-07-31;provisoire;25;50;-25;6.2;12.5;-6.2;2;0;;-4;0;
 12;Hicham;1430;1492;41;11;29;1;14;2026-06-18;2026-12-10;actif;263;361;-98;6.4;8.8;-2.4;2;2;2026-10-02;-1;0;Tueur de géants|Mur
 ;Simon;1428;1518;7;1;6;0;3;2024-11-08;2025-02-28;inactif;31;70;-39;4.4;10.0;-5.6;2;1;2024-11-08;-6;0;

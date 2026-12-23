@@ -57,7 +57,7 @@ Cedric;Guillaume;1;0
 Cedric;Hanami;1;0
 Cedric;Hicham;6;1
 Cedric;Hugues;31;21
-Cedric;Jerome;29;23
+Cedric;Jerome;30;23
 Cedric;Jose;15;0
 Cedric;Jun;1;0
 Cedric;Justin;1;0
@@ -70,7 +70,7 @@ Cedric;Lucien;22;8
 Cedric;Luka;6;0
 Cedric;Matheis;22;3
 Cedric;Mickael;1;0
-Cedric;Nico;61;15
+Cedric;Nico;62;15
 Cedric;Nico Larrouy;0;1
 Cedric;Olwen;1;0
 Cedric;Opie;6;4
@@ -78,7 +78,7 @@ Cedric;Perle;2;2
 Cedric;Pierre-Clement;2;0
 Cedric;Quentin;1;0
 Cedric;Simon;1;0
-Cedric;Souhil;26;4
+Cedric;Souhil;27;4
 Cedric;Theo;44;34
 Cedric;Tom;1;0
 Cedric;Yann;1;0
@@ -215,7 +215,7 @@ Hugues;Theo;18;14
 Hugues;Yann;1;0
 Jerome;Arthur;2;0
 Jerome;Aurelien;2;1
-Jerome;Cedric;23;29
+Jerome;Cedric;23;30
 Jerome;Criss;3;0
 Jerome;Flash;0;1
 Jerome;Gabriel;8;4
@@ -234,9 +234,9 @@ Jerome;Nico;27;18
 Jerome;Olwen;1;0
 Jerome;Opie;3;2
 Jerome;Pierrick;0;1
-Jerome;Souhil;16;3
+Jerome;Souhil;17;3
 Jerome;Tahadee;1;0
-Jerome;Theo;15;23
+Jerome;Theo;15;24
 Jerome;Tom;0;1
 Jerome;Yvann;1;0
 Jose;Adrien;0;1
@@ -383,7 +383,7 @@ Nico;Arthur;1;0
 Nico;Aurelien;0;1
 Nico;Beldaf;1;0
 Nico;Cassandre;2;0
-Nico;Cedric;15;61
+Nico;Cedric;15;62
 Nico;Chang-Wei;1;1
 Nico;Clotaire;1;0
 Nico;Criss;3;2
@@ -412,7 +412,7 @@ Nico;Perle;3;2
 Nico;Pierre-Clement;1;1
 Nico;Simon;1;0
 Nico;Souhil;15;10
-Nico;Theo;23;38
+Nico;Theo;23;39
 Nico;Tim;1;0
 Nico;Yvann;2;0
 Nico Larrouy;Cedric;1;0
@@ -477,7 +477,7 @@ Simon;Gabriel;1;0
 Simon;Matheis;0;2
 Simon;Nico;0;1
 Simon;Theo;0;2
-Souhil;Cedric;4;26
+Souhil;Cedric;4;27
 Souhil;Chang-Wei;0;1
 Souhil;Criss;4;3
 Souhil;Flash;2;1
@@ -485,7 +485,7 @@ Souhil;Gabriel;3;1
 Souhil;Hanami;1;1
 Souhil;Hicham;1;1
 Souhil;Hugues;2;7
-Souhil;Jerome;3;16
+Souhil;Jerome;3;17
 Souhil;Jose;1;0
 Souhil;Kevin;2;3
 Souhil;Kimberley;1;0
@@ -525,7 +525,7 @@ Theo;Gabriel;6;1
 Theo;Hanami;0;1
 Theo;Hicham;5;0
 Theo;Hugues;14;18
-Theo;Jerome;23;15
+Theo;Jerome;24;15
 Theo;Jose;5;2
 Theo;Jun;0;1
 Theo;Kevin;4;4
@@ -535,7 +535,7 @@ Theo;Lucien;14;13
 Theo;Luka;5;1
 Theo;Marine;1;0
 Theo;Matheis;11;2
-Theo;Nico;38;23
+Theo;Nico;39;23
 Theo;Nico Larrouy;0;1
 Theo;Olwen;1;0
 Theo;Opie;8;3
