@@ -49,7 +49,7 @@ Cedric;Bryan;1;0
 Cedric;Cassandre;2;0
 Cedric;Chloé;1;0
 Cedric;Clotaire;2;0
-Cedric;Criss;4;0
+Cedric;Criss;4;1
 Cedric;Cécile;1;0
 Cedric;Esteban;0;1
 Cedric;Flash;6;2
@@ -81,7 +81,7 @@ Cedric;Pierre-Clement;2;0
 Cedric;Quentin;1;0
 Cedric;Simon;1;0
 Cedric;Souhil;27;4
-Cedric;Theo;44;34
+Cedric;Theo;45;34
 Cedric;Tom;1;0
 Cedric;Yann;1;0
 Chang-Wei;Criss;0;1
@@ -97,7 +97,7 @@ Clotaire;Gabriel;0;1
 Clotaire;Matheis;0;1
 Clotaire;Nico;0;1
 Clotaire;Theo;0;1
-Criss;Cedric;0;4
+Criss;Cedric;1;4
 Criss;Chang-Wei;1;0
 Criss;Hicham;1;3
 Criss;Hugues;1;2
@@ -412,7 +412,7 @@ Nico;Perle;3;2
 Nico;Pierre-Clement;1;1
 Nico;Simon;1;0
 Nico;Souhil;15;10
-Nico;Theo;23;39
+Nico;Theo;24;39
 Nico;Tim;1;0
 Nico;Yvann;2;0
 Nico Larrouy;Cedric;1;0
@@ -506,7 +506,7 @@ Theo;Anthony;0;1
 Theo;Artemis;1;0
 Theo;Arthur;1;0
 Theo;Cassandre;1;0
-Theo;Cedric;34;44
+Theo;Cedric;34;45
 Theo;Chang-Wei;1;0
 Theo;Chloé;1;0
 Theo;Clotaire;1;0
@@ -530,7 +530,7 @@ Theo;Lucien;14;13
 Theo;Luka;5;1
 Theo;Marine;1;0
 Theo;Matheis;11;2
-Theo;Nico;39;23
+Theo;Nico;39;24
 Theo;Nico Larrouy;0;1
 Theo;Olwen;1;0
 Theo;Opie;8;3
