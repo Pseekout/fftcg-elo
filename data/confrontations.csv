@@ -36,7 +36,9 @@ Bryan;Perle;0;1
 Cassandre;Cedric;0;2
 Cassandre;Cécile;1;0
 Cassandre;Fagorna;0;1
-Cassandre;Lucien;0;2
+Cassandre;Hugues;0;1
+Cassandre;Jose;1;0
+Cassandre;Lucien;0;3
 Cassandre;Nico;0;2
 Cassandre;Theo;0;1
 Cedric;Adrien;2;0
@@ -144,7 +146,7 @@ Franck;Cedric;0;1
 Franck;Hugues;0;1
 Franck;Jose;0;1
 Franck;Lucien;0;1
-Franck;Palourde;0;1
+Franck;Perle;0;1
 Franck;Theo;0;1
 Gabriel;Cedric;3;10
 Gabriel;Clotaire;1;0
@@ -187,6 +189,7 @@ Hicham;Yvann;3;2
 Hugues;Adrien;1;1
 Hugues;Artemis;1;0
 Hugues;Arthur;2;0
+Hugues;Cassandre;1;0
 Hugues;Cedric;21;31
 Hugues;Criss;2;1
 Hugues;Cécile;1;0
@@ -205,7 +208,6 @@ Hugues;Lucien;10;6
 Hugues;Luka;2;1
 Hugues;Matheis;4;1
 Hugues;Nico;36;8
-Hugues;Noirneige;1;0
 Hugues;Opie;4;2
 Hugues;Perle;3;1
 Hugues;Pierrick;0;1
@@ -241,6 +243,7 @@ Jerome;Tom;0;1
 Jerome;Yvann;1;0
 Jose;Adrien;0;1
 Jose;Anthony;0;1
+Jose;Cassandre;0;1
 Jose;Cedric;0;15
 Jose;Cécile;2;0
 Jose;Franck;1;0
@@ -250,10 +253,8 @@ Jose;Louis;0;1
 Jose;Lucien;0;4
 Jose;Mickael;1;0
 Jose;Nico;3;8
-Jose;Noirneige;0;1
 Jose;Opie;0;1
-Jose;Palourde;0;1
-Jose;Perle;0;1
+Jose;Perle;0;2
 Jose;Souhil;0;1
 Jose;Theo;2;5
 Jun;Cedric;0;1
@@ -304,7 +305,7 @@ Louis;Opie;0;2
 Louis;Theo;0;1
 Lucien;Arthur;1;0
 Lucien;Beldaf;1;0
-Lucien;Cassandre;2;0
+Lucien;Cassandre;3;0
 Lucien;Cedric;8;22
 Lucien;Criss;1;2
 Lucien;Cécile;1;0
@@ -321,7 +322,6 @@ Lucien;Luka;3;1
 Lucien;Matheis;3;1
 Lucien;Mickael;1;0
 Lucien;Nico;13;14
-Lucien;Noirneige;1;0
 Lucien;Opie;3;3
 Lucien;Perle;1;0
 Lucien;Souhil;8;0
@@ -420,9 +420,6 @@ Nico Larrouy;Nico;1;0
 Nico Larrouy;Theo;1;0
 Noah;Matheis;0;1
 Noah;Souhil;0;1
-Noirneige;Hugues;0;1
-Noirneige;Jose;1;0
-Noirneige;Lucien;0;1
 Olwen;Cedric;0;1
 Olwen;Hicham;1;1
 Olwen;Jerome;0;1
@@ -445,16 +442,14 @@ Opie;Matheis;3;1
 Opie;Nico;7;4
 Opie;Souhil;4;3
 Opie;Theo;3;8
-Palourde;Franck;1;0
-Palourde;Jose;1;0
-Palourde;Theo;0;1
 Perle;Adrien;2;0
 Perle;Bryan;1;0
 Perle;Cedric;2;2
 Perle;Cécile;1;0
+Perle;Franck;1;0
 Perle;Guillaume;1;0
 Perle;Hugues;1;3
-Perle;Jose;1;0
+Perle;Jose;2;0
 Perle;Jun;0;1
 Perle;Justin;1;0
 Perle;Kevin;3;1
@@ -463,7 +458,7 @@ Perle;Luka;0;1
 Perle;Matheis;0;1
 Perle;Nico;2;3
 Perle;Souhil;0;1
-Perle;Theo;1;3
+Perle;Theo;1;4
 Pierre-Clement;Cedric;0;2
 Pierre-Clement;Nico;1;1
 Pierre-Clement;Theo;1;0
@@ -539,8 +534,7 @@ Theo;Nico;39;23
 Theo;Nico Larrouy;0;1
 Theo;Olwen;1;0
 Theo;Opie;8;3
-Theo;Palourde;1;0
-Theo;Perle;3;1
+Theo;Perle;4;1
 Theo;Pierre-Clement;0;1
 Theo;Simon;2;0
 Theo;Souhil;24;2
